@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamonds BIJOUX - Luxury Hotel in Zanzibar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c89f63;
+            --secondary: #1a365d;
+            --accent: #2d5b7c;
+            --light: #f8f5f0;
+            --dark: #2c2c2c;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --error: #f44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        /* Splash Screen */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-container h1 {
+            font-size: 3.5rem;
+            color: var(--light);
+            margin-top: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .logo i {
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .loading-bar {
+            width: 280px;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background-color: var(--primary);
+            animation: loading 2.5s ease-in-out forwards;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            20% { width: 20%; }
+            50% { width: 50%; }
+            80% { width: 80%; }
+            100% { width: 100%; }
+        }
+
+        /* Main App */
+        #app {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .app-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .app-logo i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .app-logo h1 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        nav {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-right: 1rem;
+        }
+
+        .language-selector select {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #b58c52;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-content {
+            padding: 1.5rem;
+        }
+
+        .service-content h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .service-content p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        /* Room Gallery */
+        .room-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .room-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .room-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .room-content {
+            padding: 1.5rem;
+        }
+
+        .room-content h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .room-content .price {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Map */
+        #map {
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* User Profile */
+        .profile-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .profile-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-history {
+            margin-top: 2rem;
+        }
+
+        .booking-item {
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-col p, .footer-col li {
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-col a:hover {
+            opacity: 0.7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem;
+            border-radius: 4px;
+            color: white;
+            z-index: 1001;
+            display: none;
+            max-width: 300px;
+        }
+
+        .notification.success {
+            background-color: var(--success);
+        }
+
+        .notification.error {
+            background-color: var(--error);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 0.8rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .user-actions {
+                justify-content: center;
+            }
+
+            .language-selector {
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 3rem 1rem;
+            }
+            
+            section {
+                padding: 2rem 1rem;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+            }
+            
+            .logo-container h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-gem"></i>
+            </div>
+            <h1>Diamonds BIJOUX</h1>
+        </div>
+        <p style="color: white; margin-top: 1rem;">Luxury Experience in Zanzibar</p>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Main App -->
+    <div id="app">
+        <!-- Header -->
+        <header>
+            <div class="header-container">
+                <div class="app-logo">
+                    <i class="fas fa-gem"></i>
+                    <h1>Diamonds BIJOUX</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home" class="active" data-en="Home" data-sw="Nyumbani">Home</a></li>
+                        <li><a href="#rooms" data-en="Rooms" data-sw="Chumba">Rooms</a></li>
+                        <li><a href="#dining" data-en="Dining" data-sw="Kula">Dining</a></li>
+                        <li><a href="#events" data-en="Events" data-sw="Matukio">Events</a></li>
+                        <li><a href="#location" data-en="Location" data-sw="Eneo">Location</a></li>
+                        <li id="profile-nav" style="display: none;"><a href="#profile" data-en="Profile" data-sw="Wasifu">Profile</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <div class="language-selector">
+                        <label for="language" data-en="Language:" data-sw="Lugha:">Language:</label>
+                        <select id="language">
+                            <option value="en">English</option>
+                            <option value="sw">Swahili</option>
+                        </select>
+                    </div>
+                    <div id="auth-buttons">
+                        <button class="btn btn-outline" onclick="openModal('login-modal')" data-en="Login" data-sw="Ingia">Login</button>
+                        <button class="btn btn-primary" onclick="openModal('register-modal')" data-en="Register" data-sw="Jiandikishe">Register</button>
+                    </div>
+                    <div id="user-menu" style="display: none;">
+                        <span id="user-greeting"></span>
+                        <button class="btn btn-outline" onclick="logout()" data-en="Logout" data-sw="Toka">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h2 data-en="Experience Luxury in Zanzibar" data-sw="Pata Uzoefu wa Anasa Zanzibar">Experience Luxury in Zanzibar</h2>
+                <p data-en="Since October 25, Diamonds BIJOUX has been providing exceptional 5-star experiences with stunning views, world-class amenities, and impeccable service." data-sw="Tangu Oktoba 25, Diamonds BIJOUX imekuwa ikitoa uzoefu bora wa nyota 5 na maono ya kuvutia, vivanda vya daraja la dunia, na huduma bora.">Since October 25, Diamonds BIJOUX has been providing exceptional 5-star experiences with stunning views, world-class amenities, and impeccable service.</p>
+                <button class="btn btn-primary" onclick="scrollToSection('booking')" data-en="Book Now" data-sw="Hifadhi Sasa">Book Now</button>
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <section id="booking">
+            <div class="section-title">
+                <h2 data-en="Reserve Your Stay" data-sw="Hifadhi Kukaa Kwako">Reserve Your Stay</h2>
+            </div>
+            <div class="booking-form">
+                <form id="booking-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="check-in" data-en="Check-In" data-sw="Ingia">Check-In</label>
+                            <input type="date" id="check-in" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="check-out" data-en="Check-Out" data-sw="Toka">Check-Out</label>
+                            <input type="date" id="check-out" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="adults" data-en="Adults" data-sw="Watu Wazima">Adults</label>
+                            <select id="adults" required>
+                                <option value="1" data-en="1 Adult" data-sw="Mtu Mzima 1">1 Adult</option>
+                                <option value="2" selected data-en="2 Adults" data-sw="Watu Wazima 2">2 Adults</option>
+                                <option value="3" data-en="3 Adults" data-sw="Watu Wazima 3">3 Adults</option>
+                                <option value="4" data-en="4 Adults" data-sw="Watu Wazima 4">4 Adults</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="children" data-en="Children" data-sw="Watoto">Children</label>
+                            <select id="children">
+                                <option value="0" selected data-en="No Children" data-sw="Hakuna Watoto">No Children</option>
+                                <option value="1" data-en="1 Child" data-sw="Mtoto 1">1 Child</option>
+                                <option value="2" data-en="2 Children" data-sw="Watoto 2">2 Children</option>
+                                <option value="3" data-en="3 Children" data-sw="Watoto 3">3 Children</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="room-type" data-en="Room Type" data-sw="Aina ya Chumba">Room Type</label>
+                        <select id="room-type" required>
+                            <option value="" data-en="Select Room Type" data-sw="Chagua Aina ya Chumba">Select Room Type</option>
+                            <option value="standard" data-en="Standard Room" data-sw="Chumba cha Kawaida">Standard Room</option>
+                            <option value="deluxe" data-en="Deluxe Suite" data-sw="Suite ya Luks">Deluxe Suite</option>
+                            <option value="executive" data-en="Executive Suite" data-sw="Suite ya Mtendaji">Executive Suite</option>
+                            <option value="presidential" data-en="Presidential Suite" data-sw="Suite ya Rais">Presidential Suite</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" data-en="Check Availability" data-sw="Angalia Upatikanaji">Check Availability</button>
+                </form>
+            </div>
+        </section>
+        <!-- Services Section -->
+        <section id="services">
+            <div class="section-title">
+                <h2 data-en="Our Services" data-sw="Huduma Zetu">Our Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1544148103-0773bf10d330?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="service-content">
+                        <h3 data-en="Luxury Accommodations" data-sw="Malazi ya Anasa">Luxury Accommodations</h3>
+                        <p data-en="Experience our elegantly designed rooms and suites with breathtaking ocean views and premium amenities." data-sw="Pata uzoefu wa vyumba na suite zetu zilizobuniwa kwa ustadi zenye maono ya kuvutia ya bahari na vivanda vya hali ya juu.">Experience our elegantly designed rooms and suites with breathtaking ocean views and premium amenities.</p>
+                        <button class="btn btn-outline" onclick="scrollToSection('rooms')" data-en="View Rooms" data-sw="Tazama Vyumba">View Rooms</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="service-content">
+                        <h3 data-en="Fine Dining" data-sw="Kula Vizuri">Fine Dining</h3>
+                        <p data-en="Indulge in exquisite culinary experiences with our world-class chefs and diverse restaurant options." data-sw="Furahia uzoefu wa upishi bora na wapishi wetu wa daraja la dunia na chaguzi mbalimbali za mikahawa.">Indulge in exquisite culinary experiences with our world-class chefs and diverse restaurant options.</p>
+                        <button class="btn btn-outline" onclick="scrollToSection('dining')" data-en="View Menus" data-sw="Tazama Menyu">View Menus</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="service-content">
+                        <h3 data-en="Event Spaces" data-sw="Nafasi za Matukio">Event Spaces</h3>
+                        <p data-en="Host unforgettable events, weddings, and conferences in our beautifully designed venues." data-sw="Andaa matukio yasiyosahaulika, arusi, na makongamano kwenye maeneo yetu yaliyobuniwa kwa urembo.">Host unforgettable events, weddings, and conferences in our beautifully designed venues.</p>
+                        <button class="btn btn-outline" onclick="scrollToSection('events')" data-en="Plan Event" data-sw="Panga Tukio">Plan Event</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rooms Section -->
+        <section id="rooms">
+            <div class="section-title">
+                <h2 data-en="Luxury Rooms & Suites" data-sw="Vyumba na Suite za Anasa">Luxury Rooms & Suites</h2>
+            </div>
+            <div class="room-gallery">
+                <div class="room-card">
+                    <div class="room-img" style="background-image: url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="room-content">
+                        <h3 data-en="Standard Room" data-sw="Chumba cha Kawaida">Standard Room</h3>
+                        <p class="price">$200/<span data-en="night" data-sw="usiku">night</span></p>
+                        <p data-en="Elegantly designed rooms with modern amenities and partial ocean views." data-sw="Vyumba vilivyobuniwa kwa urembo na vivanda vya kisasa na maonekaneno ya bahari.">Elegantly designed rooms with modern amenities and partial ocean views.</p>
+                        <button class="btn btn-primary" onclick="openBookingModal('Standard Room', 200)" data-en="Book Now" data-sw="Hifadhi Sasa">Book Now</button>
+                    </div>
+                </div>
+                <div class="room-card">
+                    <div class="room-img" style="background-image: url('https://images.unsplash.com/photo-1582582621959-48d27397dc69?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="room-content">
+                        <h3 data-en="Deluxe Suite" data-sw="Suite ya Luks">Deluxe Suite</h3>
+                        <p class="price">$350/<span data-en="night" data-sw="usiku">night</span></p>
+                        <p data-en="Spacious suites with separate living areas and panoramic ocean views." data-sw="Suite zenye nafasi pana zenye maeneo tofauti ya kukaa na maonekaneno ya panorama ya bahari.">Spacious suites with separate living areas and panoramic ocean views.</p>
+                        <button class="btn btn-primary" onclick="openBookingModal('Deluxe Suite', 350)" data-en="Book Now" data-sw="Hifadhi Sasa">Book Now</button>
+                    </div>
+                </div>
+                <div class="room-card">
+                    <div class="room-img" style="background-image: url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="room-content">
+                        <h3 data-en="Presidential Suite" data-sw="Suite ya Rais">Presidential Suite</h3>
+                        <p class="price">$600/<span data-en="night" data-sw="usiku">night</span></p>
+                        <p data-en="The ultimate luxury experience with private balcony and premium services." data-sw="Uzoefu wa hali ya juu wa anasa na balcony binafsi na huduma za hali ya juu.">The ultimate luxury experience with private balcony and premium services.</p>
+                        <button class="btn btn-primary" onclick="openBookingModal('Presidential Suite', 600)" data-en="Book Now" data-sw="Hifadhi Sasa">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dining Section -->
+        <section id="dining">
+            <div class="section-title">
+                <h2 data-en="Dining Experiences" data-sw="Uzoefu wa Kulia">Dining Experiences</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="service-content">
+                        <h3 data-en="Oceanview Restaurant" data-sw="Mkahawa wa Maono ya Bahari">Oceanview Restaurant</h3>
+                        <p data-en="Enjoy international cuisine with stunning views of the Indian Ocean." data-sw="Furahia vyakula ya kimataifa na maono mazuri ya Bahari ya Hindi.">Enjoy international cuisine with stunning views of the Indian Ocean.</p>
+                        <button class="btn btn-outline" onclick="openModal('reservation-modal')" data-en="Make Reservation" data-sw="Fanya Reservation">Make Reservation</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="service-content">
+                        <h3 data-en="Beachside Grill" data-sw="Grill Ufukweni">Beachside Grill</h3>
+                        <p data-en="Fresh seafood and grilled specialties served right on the beach." data-sw="Vyakula vya bahari vitamu na maalum ya kuchomwa hutumikha hasa ufukweni.">Fresh seafood and grilled specialties served right on the beach.</p>
+                        <button class="btn btn-outline" onclick="openModal('reservation-modal')" data-en="Make Reservation" data-sw="Fanya Reservation">Make Reservation</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="service-content">
+                        <h3 data-en="Room Service" data-sw="Huduma ya Chumbani">Room Service</h3>
+                        <p data-en="Enjoy gourmet meals in the comfort of your room, available 24/7." data-sw="Furahia milo ya gourmet katika faraja ya chumba chako, inapatikana saa 24/7.">Enjoy gourmet meals in the comfort of your room, available 24/7.</p>
+                        <button class="btn btn-outline" onclick="openModal('room-service-modal')" data-en="Order Now" data-sw="Agiza Sasa">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Events Section -->
+        <section id="events">
+            <div class="section-title">
+                <h2 data-en="Events & Weddings" data-sw="Matukio na Arusi">Events & Weddings</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="service-content">
+                        <h3 data-en="Conference Rooms" data-sw="Vyumba vya Mkutano">Conference Rooms</h3>
+                        <p data-en="State-of-the-art facilities for business meetings and corporate events." data-sw="Vifaa vya kisasa zaidi kwa mikutano ya biashara na matukio ya kampuni.">State-of-the-art facilities for business meetings and corporate events.</p>
+                        <button class="btn btn-outline" onclick="openModal('conference-modal')" data-en="Book Now" data-sw="Hifadhi Sasa">Book Now</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="service-content">
+                        <h3 data-en="Wedding Venues" data-sw="Viwanda vya Arusi">Wedding Venues</h3>
+                        <p data-en="Create unforgettable memories with our bespoke wedding packages." data-sw="Fanya kumbukumbu zisizosahaulika na vifurushi vyetu maalum vya arusi.">Create unforgettable memories with our bespoke wedding packages.</p>
+                        <button class="btn btn-outline" onclick="openModal('wedding-modal')" data-en="Plan Wedding" data-sw="Panga Arusi">Plan Wedding</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1578985547763-6d5bb778f53c?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="service-content">
+                        <h3 data-en="Private Parties" data-sw="Sherehe za Kibinafsi">Private Parties</h3>
+                        <p data-en="Celebrate special occasions with our customized party planning services." data-sw="Sherehekea tukio maalum na huduma zetu za mipango ya sherehe vilivyobinafsishwa.">Celebrate special occasions with our customized party planning services.</p>
+                        <button class="btn btn-outline" onclick="openModal('party-modal')" data-en="Plan Event" data-sw="Panga Tukio">Plan Event</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" style="display: none;">
+            <div class="section-title">
+                <h2 data-en="My Profile" data-sw="Wasifu Wangu">My Profile</h2>
+            </div>
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="profile-name">User Name</h3>
+                        <p id="profile-email">user@example.com</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 data-en="Personal Information" data-sw="Taarifa Binafsi">Personal Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="profile-phone" data-en="Phone Number" data-sw="Nambari ya Simu">Phone Number</label>
+                            <input type="tel" id="profile-phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-address" data-en="Address" data-sw="Anwani">Address</label>
+                            <input type="text" id="profile-address">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="updateProfile()" data-en="Update Profile" data-sw="Sasisha Wasifu">Update Profile</button>
+                </div>
+                <div class="booking-history">
+                    <h3 data-en="Booking History" data-sw="Historia ya Kuhifadhi">Booking History</h3>
+                    <div id="bookings-list">
+                        <!-- Bookings will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Location Section -->
+        <section id="location">
+            <div class="section-title">
+                <h2 data-en="Our Location" data-sw="Eneo Letu">Our Location</h2>
+            </div>
+            <p style="text-align: center; margin-bottom: 2rem;" data-en="Diamonds BIJOUX is located on the beautiful island of Zanzibar, offering stunning beachfront views and easy access to local attractions." data-sw="Diamonds BIJOUX iko kwenye kisiwa cha Zanzibar, inatoa maono mazuri ya ufukwe na upatikanaji rahisi wa vivutio vya ndani.">Diamonds BIJOUX is located on the beautiful island of Zanzibar, offering stunning beachfront views and easy access to local attractions.</p>
+            <div id="map"></div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Diamonds BIJOUX</h3>
+                    <p data-en="Luxury 5-star hotel in Zanzibar offering exceptional experiences since October 25." data-sw="Hoteli ya anasa ya nyota 5 huko Zanzibar inayotoa uzoefu bora tangu Oktoba 25.">Luxury 5-star hotel in Zanzibar offering exceptional experiences since October 25.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3 data-en="Contact Us" data-sw="Wasiliana Nasi">Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> <span data-en="Beach Road, Zanzibar, Tanzania" data-sw="Barabara ya Ufukwe, Zanzibar, Tanzania">Beach Road, Zanzibar, Tanzania</span></p>
+                    <p><i class="fas fa-phone"></i> +255 777 123 456</p>
+                    <p><i class="fas fa-envelope"></i> info@diamondsbijoux.com</p>
+                </div>
+                <div class="footer-col">
+                    <h3 data-en="Quick Links" data-sw="Viungo vya Haraka">Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" data-en="Home" data-sw="Nyumbani">Home</a></li>
+                        <li><a href="#rooms" data-en="Rooms & Suites" data-sw="Vyumba na Suite">Rooms & Suites</a></li>
+                        <li><a href="#dining" data-en="Dining" data-sw="Kula">Dining</a></li>
+                        <li><a href="#events" data-en="Events" data-sw="Matukio">Events</a></li>
+                        <li><a href="#location" data-en="Location" data-sw="Eneo">Location</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-en="Newsletter" data-sw="Waraka wa Habari">Newsletter</h3>
+                    <p data-en="Subscribe to our newsletter for special offers and updates." data-sw="Jiandikishe kwa waraka wetu wa habari kwa ajili ya ofa maalum na sasisho.">Subscribe to our newsletter for special offers and updates.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-en="Subscribe" data-sw="Jiandikishe">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Diamonds BIJOUX. <span data-en="All rights reserved." data-sw="Haki zote zimehifadhiwa.">All rights reserved.</span></p>
+            </div>
+        </footer>
+
+        <!-- Modals -->
+        <div id="login-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 data-en="Login" data-sw="Ingia">Login</h3>
+                    <button class="close-modal" onclick="closeModal('login-modal')">&times;</button>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email" data-en="Email" data-sw="Barua Pepe">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password" data-en="Password" data-sw="Nenosiri">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" data-en="Login" data-sw="Ingia">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="register-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 data-en="Create Account" data-sw="Unda Akaunti">Create Account</h3>
+                    <button class="close-modal" onclick="closeModal('register-modal')">&times;</button>
+                </div>
+                <form id="register-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="first-name" data-en="First Name" data-sw="Jina la Kwanza">First Name</label>
+                            <input type="text" id="first-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="last-name" data-en="Last Name" data-sw="Jina la Mwisho">Last Name</label>
+                            <input type="text" id="last-name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email" data-en="Email" data-sw="Barua Pepe">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password" data-en="Password" data-sw="Nenosiri">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password" data-en="Confirm Password" data-sw="Thibitisha Nenosiri">Confirm Password</label>
+                        <input type="password" id="confirm-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" data-en="Register" data-sw="Jiandikishe">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="booking-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 data-en="Book Room" data-sw="Hifadhi Chumba">Book Room</h3>
+                    <button class="close-modal" onclick="closeModal('booking-modal')">&times;</button>
+                </div>
+                <form id="final-booking-form">
+                    <div class="form-group">
+                        <label for="selected-room" data-en="Selected Room" data-sw="Chumba Kilichochaguliwa">Selected Room</label>
+                        <input type="text" id="selected-room" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="selected-price" data-en="Price per Night" data-sw="Bei kwa Usiku">Price per Night</label>
+                        <input type="text" id="selected-price" readonly>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="modal-check-in" data-en="Check-In" data-sw="Ingia">Check-In</label>
+                            <input type="date" id="modal-check-in" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-check-out" data-en="Check-Out" data-sw="Toka">Check-Out</label>
+                            <input type="date" id="modal-check-out" required>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="modal-adults" data-en="Adults" data-sw="Watu Wazima">Adults</label>
+                            <select id="modal-adults" required>
+                                <option value="1" data-en="1 Adult" data-sw="Mtu Mzima 1">1 Adult</option>
+                                <option value="2" selected data-en="2 Adults" data-sw="Watu Wazima 2">2 Adults</option>
+                                <option value="3" data-en="3 Adults" data-sw="Watu Wazima 3">3 Adults</option>
+                                <option value="4" data-en="4 Adults" data-sw="Watu Wazima 4">4 Adults</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-children" data-en="Children" data-sw="Watoto">Children</label>
+                            <select id="modal-children">
+                                <option value="0" selected data-en="No Children" data-sw="Hakuna Watoto">No Children</option>
+                                <option value="1" data-en="1 Child" data-sw="Mtoto 1">1 Child</option>
+                                <option value="2" data-en="2 Children" data-sw="Watoto 2">2 Children</option>
+                                <option value="3" data-en="3 Children" data-sw="Watoto 3">3 Children</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="special-requests" data-en="Special Requests" data-sw="Maombi Maalum">Special Requests</label>
+                        <textarea id="special-requests" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" data-en="Complete Booking" data-sw="Kamilisha Kuhifadhi">Complete Booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        // App State
+        let currentUser = null;
+        let language = 'en';
+        const exchangeRate = 2300; // 1 USD = 2300 TZS
+
+        // Sample room data
+        const rooms = {
+            'Standard Room': { price: 200, image: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80' },
+            'Deluxe Suite': { price: 350, image: 'https://images.unsplash.com/photo-1582582621959-48d27397dc69?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80' },
+            'Presidential Suite': { price: 600, image: 'https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.1&auto=format&fit=crop&w=600&q=80' }
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUIAfterAuth();
+            }
+
+            // Set up event listeners
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+            document.getElementById('register-form').addEventListener('submit', handleRegister);
+            document.getElementById('booking-form').addEventListener('submit', handleAvailabilityCheck);
+            document.getElementById('final-booking-form').addEventListener('submit', handleFinalBooking);
+            document.getElementById('language').addEventListener('change', handleLanguageChange);
+
+            // Set minimum date for check-in to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('check-in').setAttribute('min', today);
+            document.getElementById('modal-check-in').setAttribute('min', today);
+
+            // Simulate loading process
+            setTimeout(function() {
+                document.getElementById('splash-screen').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('splash-screen').style.display = 'none';
+                    document.getElementById('app').style.display = 'block';
+                    setTimeout(function() {
+                        document.getElementById('app').style.opacity = '1';
+                    }, 50);
+                }, 800);
+            }, 2500);
+
+            // Initialize Google Maps
+            initMap();
+        });
+
+        // Google Maps Initialization
+        function initMap() {
+            const mapContainer = document.getElementById('map');
+            mapContainer.innerHTML = `
+                <div style="width:100%; height:100%; background-color:#eee; display:flex; justify-content:center; align-items:center;">
+                    <div style="text-align:center;">
+                        <i class="fas fa-map-marker-alt" style="font-size:3rem; color:var(--primary);"></i>
+                        <p style="margin-top:1rem;">Diamonds BIJOUX, Zanzibar</p>
+                        <p>Google Maps would be integrated here with API</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Language Functions
+        function handleLanguageChange() {
+            language = document.getElementById('language').value;
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            // Update all elements with data attributes
+            document.querySelectorAll('[data-en]').forEach(element => {
+                if (language === 'en') {
+                    element.textContent = element.getAttribute('data-en');
+                    if (element.placeholder) element.placeholder = element.getAttribute('data-en');
+                } else {
+                    element.textContent = element.getAttribute('data-sw');
+                    if (element.placeholder) element.placeholder = element.getAttribute('data-sw');
+                }
+            });
+
+            // Update select options
+            document.querySelectorAll('option').forEach(option => {
+                if (option.getAttribute('data-en')) {
+                    if (language === 'en') {
+                        option.textContent = option.getAttribute('data-en');
+                    } else {
+                        option.textContent = option.getAttribute('data-sw');
+                    }
+                }
+            });
+
+            // Update user greeting if logged in
+            if (currentUser) {
+                document.getElementById('user-greeting').textContent = 
+                    language === 'en' ? `Hello, ${currentUser.firstName}` : `Hujambo, ${currentUser.firstName}`;
+            }
+        }
+        // Authentication Functions
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Check if user exists in localStorage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                updateUIAfterAuth();
+                closeModal('login-modal');
+                showNotification(language === 'en' ? 'Login successful!' : 'Ingia imefanikiwa!', 'success');
+            } else {
+                showNotification(language === 'en' ? 'Invalid email or password' : 'Barua pepe au nenosiri batili', 'error');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('first-name').value;
+            const lastName = document.getElementById('last-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (password !== confirmPassword) {
+                showNotification(language === 'en' ? 'Passwords do not match' : 'Nenosiri hazifanani', 'error');
+                return;
+            }
+            
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.some(user => user.email === email)) {
+                showNotification(language === 'en' ? 'User with this email already exists' : 'Mtumiaji ana barua pepe hii tayari', 'error');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                firstName,
+                lastName,
+                email,
+                password,
+                phone: '',
+                address: '',
+                bookings: []
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            updateUIAfterAuth();
+            closeModal('register-modal');
+            showNotification(language === 'en' ? 'Registration successful!' : 'Usajili umefanikiwa!', 'success');
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('auth-buttons').style.display = 'flex';
+            document.getElementById('user-menu').style.display = 'none';
+            document.getElementById('profile-nav').style.display = 'none';
+            document.getElementById('profile').style.display = 'none';
+            showNotification(language === 'en' ? 'Logged out successfully' : 'Imefanikiwa kutoka', 'success');
+        }
+
+        function updateUIAfterAuth() {
+            document.getElementById('auth-buttons').style.display = 'none';
+            document.getElementById('user-menu').style.display = 'flex';
+            document.getElementById('user-greeting').textContent = 
+                language === 'en' ? `Hello, ${currentUser.firstName}` : `Hujambo, ${currentUser.firstName}`;
+            document.getElementById('profile-nav').style.display = 'list-item';
+            
+            // Update profile section if visible
+            if (window.location.hash === '#profile') {
+                document.getElementById('profile').style.display = 'block';
+                document.getElementById('profile-name').textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+                document.getElementById('profile-email').textContent = currentUser.email;
+                document.getElementById('profile-phone').value = currentUser.phone || '';
+                document.getElementById('profile-address').value = currentUser.address || '';
+                
+                // Load bookings
+                loadBookings();
+            }
+        }
+
+        function updateProfile() {
+            const phone = document.getElementById('profile-phone').value;
+            const address = document.getElementById('profile-address').value;
+            
+            // Update current user
+            currentUser.phone = phone;
+            currentUser.address = address;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            // Update in users array
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.email === currentUser.email);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            
+            showNotification(language === 'en' ? 'Profile updated successfully' : 'Wasifu umesasishwa kwa mafanikio', 'success');
+        }
+
+        function loadBookings() {
+            const bookingsList = document.getElementById('bookings-list');
+            bookingsList.innerHTML = '';
+            
+            if (currentUser.bookings && currentUser.bookings.length > 0) {
+                currentUser.bookings.forEach((booking, index) => {
+                    const bookingItem = document.createElement('div');
+                    bookingItem.className = 'booking-item';
+                    
+                    const statusText = language === 'en' ? 
+                        (booking.status === 'confirmed' ? 'Confirmed' : 'Pending') :
+                        (booking.status === 'confirmed' ? 'Imethibitishwa' : 'Inasubiri');
+                    
+                    bookingItem.innerHTML = `
+                        <h4>${booking.roomType} - $${booking.totalPrice}</h4>
+                        <p>${language === 'en' ? 'Check-in' : 'Ingia'}: ${booking.checkIn} | ${language === 'en' ? 'Check-out' : 'Toka'}: ${booking.checkOut}</p>
+                        <p>${language === 'en' ? 'Guests' : 'Wageni'}: ${booking.adults} ${language === 'en' ? 'adults' : 'watu wazima'}, ${booking.children} ${language === 'en' ? 'children' : 'watoto'}</p>
+                        <p>${language === 'en' ? 'Status' : 'Hali'}: <span style="color: ${booking.status === 'confirmed' ? 'green' : 'orange'}">${statusText}</span></p>
+                    `;
+                    bookingsList.appendChild(bookingItem);
+                });
+            } else {
+                bookingsList.innerHTML = `<p>${language === 'en' ? 'No bookings yet.' : 'Hakuna uhifadhi bado.'}</p>`;
+            }
+        }
+        // Booking Functions
+        function handleAvailabilityCheck(e) {
+            e.preventDefault();
+            if (!currentUser) {
+                showNotification(language === 'en' ? 'Please login to check availability' : 'Tafadhali ingia kuangalia upatikanaji', 'error');
+                openModal('login-modal');
+                return;
+            }
+            
+            const checkIn = document.getElementById('check-in').value;
+            const checkOut = document.getElementById('check-out').value;
+            const roomType = document.getElementById('room-type').value;
+            
+            if (!checkIn || !checkOut || !roomType) {
+                showNotification(language === 'en' ? 'Please fill all fields' : 'Tafadhali jaza sehemu zote', 'error');
+                return;
+            }
+            
+            // Simulate availability check
+            showNotification(language === 'en' ? 
+                'Availability checked. Rooms are available for selected dates.' : 
+                'Upatikanaji umeangaliwa. Vyumba vinapatikana kwa tarehe ulizochagua.', 'success');
+        }
+
+        function openBookingModal(roomType, price) {
+            if (!currentUser) {
+                showNotification(language === 'en' ? 'Please login to book a room' : 'Tafadhali ingia kuhifadhi chumba', 'error');
+                openModal('login-modal');
+                return;
+            }
+            
+            document.getElementById('selected-room').value = roomType;
+            document.getElementById('selected-price').value = `$${price}/night`;
+            openModal('booking-modal');
+        }
+
+        function handleFinalBooking(e) {
+            e.preventDefault();
+            const roomType = document.getElementById('selected-room').value;
+            const checkIn = document.getElementById('modal-check-in').value;
+            const checkOut = document.getElementById('modal-check-out').value;
+            const adults = document.getElementById('modal-adults').value;
+            const children = document.getElementById('modal-children').value;
+            const specialRequests = document.getElementById('special-requests').value;
+            
+            // Calculate total price
+            const nights = calculateNights(checkIn, checkOut);
+            const roomPrice = rooms[roomType].price;
+            const totalPrice = roomPrice * nights;
+            
+            // Create booking object
+            const booking = {
+                id: Date.now(),
+                roomType,
+                checkIn,
+                checkOut,
+                adults,
+                children,
+                specialRequests,
+                totalPrice,
+                status: 'confirmed',
+                dateBooked: new Date().toISOString().split('T')[0]
+            };
+            
+            // Add to user's bookings
+            currentUser.bookings = currentUser.bookings || [];
+            currentUser.bookings.push(booking);
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            // Update in users array
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.email === currentUser.email);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            
+            closeModal('booking-modal');
+            showNotification(language === 'en' ? 'Booking confirmed successfully!' : 'Uhifadhi umehakikiwa kwa mafanikio!', 'success');
+            
+            // If on profile page, refresh bookings
+            if (window.location.hash === '#profile') {
+                loadBookings();
+            }
+        }
+
+        // Utility Functions
+        function calculateNights(checkIn, checkOut) {
+            const start = new Date(checkIn);
+            const end = new Date(checkOut);
+            return Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+        }
+
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Scroll to Section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            const modals = document.getElementsByClassName('modal');
+            for (let modal of modals) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            }
+        });
+
+        // Handle navigation
+        window.addEventListener('hashchange', function() {
+            if (window.location.hash === '#profile' && currentUser) {
+                document.getElementById('profile').style.display = 'block';
+                document.getElementById('profile-name').textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+                document.getElementById('profile-email').textContent = currentUser.email;
+                document.getElementById('profile-phone').value = currentUser.phone || '';
+                document.getElementById('profile-address').value = currentUser.address || '';
+                loadBookings();
+            } else {
+                document.getElementById('profile').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
